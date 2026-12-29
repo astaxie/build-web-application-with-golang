@@ -3,10 +3,23 @@
 // This package must be imported from another go file to run.
 package mymath
 
+import "math"
+
 func Sqrt(x float64) float64 {
-	z := 0.0
+	if x < 0 || math.IsNaN(x) {
+		return math.NaN()
+	}
+	if x == 0 || math.IsInf(x, 1) {
+		return x
+	}
+
+	z := 1.0
 	for i := 0; i < 1000; i++ {
-		z -= (z*z - x) / (2 * x)
+		next := (z + x/z) / 2
+		if next == z {
+			break
+		}
+		z = next
 	}
 	return z
 }
